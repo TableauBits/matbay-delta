@@ -155,6 +155,13 @@
       "when": 1796608117298,
       "tag": "0021_serious_wrecker",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1796860134852,
+      "tag": "0022_lyrical_anita_blake",
+      "breakpoints": true
     }
   ]
 }
