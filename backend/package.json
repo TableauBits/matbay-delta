@@ -18,7 +18,7 @@
     "dependencies": {
         "consola": "^3.4.2",
         "cors": "^2.8.6",
-        "dotenv": "^17.4.2",
+        "dotenv": "^18.0.10",
         "drizzle-orm": "^0.45.2",
         "express": "^5.2.1",
         "i": "^0.3.7",
