@@ -109,14 +109,14 @@ export class Users {
     await this.refreshShowcase(uid);
   }
 
-  async removeSongFromShowcase(showcaseId: number): Promise<void> {
+  async removeSongFromShowcase(songId: number): Promise<void> {
     const uid = await this.deltaAuth.getUid();
 
     try {
-      await this.httpRequests.authenticatedDeleteRequest(`user/song-showcase/${showcaseId}`);
+      await this.httpRequests.authenticatedDeleteRequest(`user/song-showcase/${songId}`);
       this.snackbar.showSuccess('Chanson retirée de la vitrine');
     } catch (error) {
-      console.error(`failed to remove showcase ${showcaseId}`, error);
+      console.error(`failed to remove song ${songId} from showcase`, error);
       this.snackbar.showError('Échec du retrait de la chanson de la vitrine');
     }
 

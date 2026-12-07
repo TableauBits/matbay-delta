@@ -74,7 +74,7 @@
       <div class="tab-content border-base-300 bg-base-100 p-6">
         @if (showcase(); as showcase) {
           <ul class="list rounded-box bg-base-100" aria-label="Showcased songs">
-            @for (entry of showcase; track entry.id) {
+            @for (entry of showcase; track entry.song) {
               @if (songs.get(entry.song) | async; as song) {
                 <li class="list-row items-center">
                   <div>
@@ -125,12 +125,12 @@
                   @if (isCurrentUser()) {
                     <button
                       class="btn btn-square btn-ghost text-error"
-                      [disabled]="removingShowcase() === entry.id"
-                      (click)="removeFromShowcase(entry.id)"
+                      [disabled]="removingShowcase() === entry.song"
+                      (click)="removeFromShowcase(entry.song)"
                       aria-label="Remove {{ song.title }} from showcase"
                       title="Remove from showcase"
                     >
-                      @if (removingShowcase() === entry.id) {
+                      @if (removingShowcase() === entry.song) {
                         <span class="loading loading-spinner loading-xs"></span>
                       } @else {
                         <svg
