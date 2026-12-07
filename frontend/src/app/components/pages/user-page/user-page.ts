@@ -52,9 +52,9 @@ export class UserPage implements OnDestroy {
     return source ? this.sources.getImageURL(source) : undefined;
   }
 
-  async removeFromShowcase(showcaseId: number): Promise<void> {
-    this.removingShowcase.set(showcaseId);
-    await this.users.removeSongFromShowcase(showcaseId);
+  async removeFromShowcase(songId: number): Promise<void> {
+    this.removingShowcase.set(songId);
+    await this.users.removeSongFromShowcase(songId);
     this.removingShowcase.set(undefined);
   }
 

@@ -1,12 +1,11 @@
 import { relations } from "drizzle-orm";
-import { integer, sqliteTable, text, unique } from "drizzle-orm/sqlite-core";
+import { integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { songs } from "./song";
 import { users } from "./user";
 
 const userSongShowcase = sqliteTable(
     "userSongShowcase",
     {
-        id: integer("id").primaryKey(),
         user: text()
             .notNull()
             .references(() => users.id),
@@ -17,7 +16,7 @@ const userSongShowcase = sqliteTable(
             .notNull()
             .$defaultFn(() => new Date().toISOString()),
     },
-    (t) => [unique().on(t.user, t.song)],
+    (t) => [primaryKey({ columns: [t.user, t.song] })],
 );
 
 const userSongShowcaseRelation = relations(userSongShowcase, ({ one }) => ({

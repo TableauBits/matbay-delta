@@ -148,6 +148,13 @@
       "when": 1795281234182,
       "tag": "0020_cold_the_renegades",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1796608117298,
+      "tag": "0021_serious_wrecker",
+      "breakpoints": true
     }
   ]
 }

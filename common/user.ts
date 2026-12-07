@@ -10,7 +10,6 @@ interface User {
 }
 
 interface UserSongShowcase {
-  id: number,
   user: string,
   song: number,
   addDate: string,
