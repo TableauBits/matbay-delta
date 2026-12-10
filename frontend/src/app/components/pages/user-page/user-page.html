@@ -75,9 +75,10 @@
         @if (showcase(); as showcase) {
           <h2 class="text-xl font-semibold">Songs</h2>
           <ul class="list rounded-box bg-base-100" aria-label="Showcased songs">
-            @for (entry of showcase.songShowcase; track entry.song) {
+            @for (entry of showcase.songShowcase; track entry.song; let i = $index) {
               @if (songs.get(entry.song) | async; as song) {
                 <li class="list-row items-center">
+                  <div class="text-4xl font-thin opacity-30 tabular-nums">{{ i + 1 | number: '2.0-0' }}</div>
                   <div>
                     @if (getThumbnailURL(song); as thumbnail) {
                       <img
@@ -89,7 +90,7 @@
                       <div class="h-12 w-20 rounded-box bg-base-300" aria-hidden="true"></div>
                     }
                   </div>
-                  <div class="min-w-0">
+                  <div class="list-col-grow min-w-0">
                     <app-redirect-to-song-page [song]="song" />
                     <div class="text-xs font-semibold uppercase opacity-60">
                       <app-redirect-to-artist-page [artist]="artists.get(song.primaryArtist) | async" />
