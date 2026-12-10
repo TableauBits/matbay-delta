@@ -161,7 +161,7 @@
           </ul>
           <h2 class="text-xl font-semibold">Artists</h2>
           <ul class="mt-2 list rounded-box bg-base-100" aria-label="Showcased artists">
-            @for (entry of showcase.artistShowcase; track entry.id) {
+            @for (entry of showcase.artistShowcase; track entry.artist) {
               @if (artists.get(entry.artist) | async; as artist) {
                 <li class="list-row items-center">
                   <div class="min-w-0">
@@ -170,12 +170,12 @@
                   @if (isCurrentUser()) {
                     <button
                       class="btn btn-square btn-ghost text-error"
-                      [disabled]="removingShowcase() === entry.id"
-                      (click)="removeArtistFromShowcase(entry.id)"
+                      [disabled]="removingArtistShowcase() === entry.artist"
+                      (click)="removeArtistFromShowcase(entry.artist)"
                       aria-label="Remove {{ artist.name }} from showcase"
                       title="Remove from showcase"
                     >
-                      @if (removingShowcase() === entry.id) {
+                      @if (removingArtistShowcase() === entry.artist) {
                         <span class="loading loading-spinner loading-xs"></span>
                       } @else {
                         <svg

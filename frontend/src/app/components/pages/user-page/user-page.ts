@@ -42,6 +42,7 @@ export class UserPage implements OnDestroy {
   stats = signal<UserStats | undefined>(undefined);
   showcase = signal<UserShowcase | undefined>(undefined);
   removingShowcase = signal<number | undefined>(undefined);
+  removingArtistShowcase = signal<number | undefined>(undefined);
 
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
@@ -59,10 +60,10 @@ export class UserPage implements OnDestroy {
     this.removingShowcase.set(undefined);
   }
 
-  async removeArtistFromShowcase(showcaseId: number): Promise<void> {
-    this.removingShowcase.set(showcaseId);
-    await this.users.removeArtistFromShowcase(showcaseId);
-    this.removingShowcase.set(undefined);
+  async removeArtistFromShowcase(artistId: number): Promise<void> {
+    this.removingArtistShowcase.set(artistId);
+    await this.users.removeArtistFromShowcase(artistId);
+    this.removingArtistShowcase.set(undefined);
   }
 
   constructor() {

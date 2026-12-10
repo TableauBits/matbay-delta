@@ -11,7 +11,6 @@ interface User {
 }
 
 interface UserArtistShowcase {
-  id: number,
   user: string,
   artist: number,
   addDate: string,

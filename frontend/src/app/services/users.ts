@@ -140,15 +140,15 @@ export class Users {
     await this.refreshShowcase(uid);
   }
 
-  async removeArtistFromShowcase(showcaseId: number): Promise<void> {
+  async removeArtistFromShowcase(artistId: number): Promise<void> {
     const uid = await this.deltaAuth.getUid();
 
     try {
-      await this.httpRequests.authenticatedDeleteRequest(`user/artist-showcase/${showcaseId}`);
+      await this.httpRequests.authenticatedDeleteRequest(`user/artist-showcase/${artistId}`);
       this.snackbar.showSuccess('Artiste retiré de la vitrine');
     } catch (error) {
-      console.error(`failed to remove showcase ${showcaseId}`, error);
-      this.snackbar.showError('Échec du retrait de la vitrine');
+      console.error(`failed to remove artist ${artistId} from showcase`, error);
+      this.snackbar.showError("Échec du retrait de l'artiste de la vitrine");
     }
 
     await this.refreshShowcase(uid);

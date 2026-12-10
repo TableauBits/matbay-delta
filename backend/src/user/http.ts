@@ -117,12 +117,12 @@ async function deleteSongShowcase(req: Request, res: Response): Promise<void> {
 
 async function deleteArtistShowcase(req: Request, res: Response): Promise<void> {
     const uid = getReqUID(req);
-    const showcaseId = parseInt(getParam(req, "id"), 10);
+    const artistId = parseInt(getParam(req, "artistId"), 10);
 
     const operation = async () =>
         db
             .delete(userArtistShowcase)
-            .where(and(eq(userArtistShowcase.id, showcaseId), eq(userArtistShowcase.user, uid)))
+            .where(and(eq(userArtistShowcase.artist, artistId), eq(userArtistShowcase.user, uid)))
             .returning();
     const deletionResult = await Result.safe(operation());
     const result = deletionResult
@@ -143,11 +143,10 @@ userApiRouter.get("/get-showcase/:uid", ensureAuthMiddleware, getShowcase);
 userApiRouter.get("/uid-from-handle/:handle", ensureAuthMiddleware, uidFromHandle);
 
 userApiRouter.post("/song-showcase", ensureAuthMiddleware, addSongShowcase); // NOTE(victor): consider generic `/showcase` endpoint?
-userApiRouter.delete("/song-showcase/:songId", ensureAuthMiddleware, deleteSongShowcase);
 userApiRouter.post("/artist-showcase", ensureAuthMiddleware, addArtistShowcase);
 userApiRouter.post("/update", ensureAuthMiddleware, update);
 
-userApiRouter.delete("/artist-showcase/:id", ensureAuthMiddleware, deleteArtistShowcase);
-userApiRouter.delete("/song-showcase/:id", ensureAuthMiddleware, deleteSongShowcase);
+userApiRouter.delete("/artist-showcase/:artistId", ensureAuthMiddleware, deleteArtistShowcase);
+userApiRouter.delete("/song-showcase/:songId", ensureAuthMiddleware, deleteSongShowcase);
 
 export { userApiRouter };
