@@ -51,162 +51,189 @@
       </div>
     </section>
 
-    <div class="tabs tabs-lift">
-      <label class="tab gap-2">
-        <input type="radio" name="user_page_tabs" checked="checked" />
-        <svg
-          class="size-4"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M11.5 3.5a.6.6 0 0 1 1 0l2.3 4.7 5.2.8a.6.6 0 0 1 .3 1l-3.7 3.6.9 5.1a.6.6 0 0 1-.8.6L12 16.9l-4.7 2.4a.6.6 0 0 1-.8-.6l.9-5.1-3.7-3.6a.6.6 0 0 1 .3-1l5.2-.8 2.3-4.7Z"
-          />
-        </svg>
-        Showcase
-      </label>
-      <div class="tab-content border-base-300 bg-base-100 p-6">
-        @if (showcase(); as showcase) {
-          <h2 class="text-xl font-semibold">Songs</h2>
-          <ul class="list rounded-box bg-base-100" aria-label="Showcased songs">
-            @for (entry of showcase.songShowcase; track entry.song; let i = $index) {
-              @if (songs.get(entry.song) | async; as song) {
-                <li class="list-row items-center">
-                  <div class="text-4xl font-thin opacity-30 tabular-nums">{{ i + 1 | number: '2.0-0' }}</div>
-                  <div>
-                    @if (getThumbnailURL(song); as thumbnail) {
-                      <img
-                        class="h-12 w-20 rounded-box object-cover"
-                        [src]="thumbnail"
-                        alt="Thumbnail of {{ song.title }}"
-                      />
-                    } @else {
-                      <div class="h-12 w-20 rounded-box bg-base-300" aria-hidden="true"></div>
-                    }
-                  </div>
-                  <div class="list-col-grow min-w-0">
-                    <app-redirect-to-song-page [song]="song" />
-                    <div class="text-xs font-semibold uppercase opacity-60">
-                      <app-redirect-to-artist-page [artist]="artists.get(song.primaryArtist) | async" />
-                    </div>
-                  </div>
-                  @if (song.releaseYear) {
-                    <span class="badge badge-ghost" aria-label="Release year">{{ song.releaseYear }}</span>
-                  }
-                  @if (song.songSource[0]; as source) {
-                    <a
-                      class="btn btn-square btn-ghost text-primary"
-                      [href]="sources.generateURL(source)"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Open {{ song.title }} source on {{ source.platform }}"
-                    >
-                      <svg
-                        class="size-[1.2em]"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+    @if (showcase(); as showcase) {
+      <section aria-labelledby="showcase-heading">
+        <h2 id="showcase-heading" class="mb-4 text-xl font-semibold">Showcase</h2>
+        <div class="tabs tabs-lift showcase-tabs">
+          <label class="tab gap-2">
+            <input type="radio" name="showcase_tabs" checked="checked" />
+            <svg
+              class="size-4"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            Songs
+          </label>
+          <div class="tab-content border-base-300 bg-base-100 p-4">
+            <ul class="list rounded-box bg-base-100" aria-label="Showcased songs">
+              @for (entry of showcase.songShowcase; track entry.song; let i = $index) {
+                @if (songs.get(entry.song) | async; as song) {
+                  <li class="list-row items-center">
+                    <div class="text-4xl font-thin opacity-30 tabular-nums">{{ i + 1 | number: '2.0-0' }}</div>
+                    <div>
+                      @if (getThumbnailURL(song); as thumbnail) {
+                        <img
+                          class="h-12 w-20 rounded-box object-cover"
+                          [src]="thumbnail"
+                          alt="Thumbnail of {{ song.title }}"
                         />
-                      </svg>
-                    </a>
-                  }
-                  @if (isCurrentUser()) {
-                    <button
-                      class="btn btn-square btn-ghost text-error"
-                      [disabled]="removingShowcase() === entry.song"
-                      (click)="removeFromShowcase(entry.song)"
-                      aria-label="Remove {{ song.title }} from showcase"
-                      title="Remove from showcase"
-                    >
-                      @if (removingShowcase() === entry.song) {
-                        <span class="loading loading-spinner loading-xs"></span>
                       } @else {
+                        <div class="h-12 w-20 rounded-box bg-base-300" aria-hidden="true"></div>
+                      }
+                    </div>
+                    <div class="list-col-grow min-w-0">
+                      <app-redirect-to-song-page [song]="song" />
+                      <div class="text-xs font-semibold uppercase opacity-60">
+                        <app-redirect-to-artist-page [artist]="artists.get(song.primaryArtist) | async" />
+                      </div>
+                    </div>
+                    @if (song.releaseYear) {
+                      <span class="badge badge-ghost" aria-label="Release year">{{ song.releaseYear }}</span>
+                    }
+                    @if (song.songSource[0]; as source) {
+                      <a
+                        class="btn btn-square btn-ghost text-primary"
+                        [href]="sources.generateURL(source)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open {{ song.title }} source on {{ source.platform }}"
+                      >
                         <svg
                           class="size-[1.2em]"
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="2"
+                          stroke-width="1.5"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
                         >
                           <path
-                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"
+                            d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
                           />
-                          <path d="M10 11v6M14 11v6" />
                         </svg>
-                      }
-                    </button>
-                  }
-                </li>
+                      </a>
+                    }
+                    @if (isCurrentUser()) {
+                      <button
+                        class="btn btn-square btn-ghost text-error"
+                        [disabled]="removingShowcase() === entry.song"
+                        (click)="removeFromShowcase(entry.song)"
+                        aria-label="Remove {{ song.title }} from showcase"
+                        title="Remove from showcase"
+                      >
+                        @if (removingShowcase() === entry.song) {
+                          <span class="loading loading-spinner loading-xs"></span>
+                        } @else {
+                          <svg
+                            class="size-[1.2em]"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"
+                            />
+                            <path d="M10 11v6M14 11v6" />
+                          </svg>
+                        }
+                      </button>
+                    }
+                  </li>
+                }
+              } @empty {
+                <li class="p-4 text-base-content/60">No showcased songs yet.</li>
               }
-            } @empty {
-              <li class="p-4 text-base-content/60">No showcased songs yet.</li>
-            }
-          </ul>
-          <h2 class="text-xl font-semibold">Artists</h2>
-          <ul class="mt-2 list rounded-box bg-base-100" aria-label="Showcased artists">
-            @for (entry of showcase.artistShowcase; track entry.artist) {
-              @if (artists.get(entry.artist) | async; as artist) {
-                <li class="list-row items-center">
-                  <div class="min-w-0">
-                    <app-redirect-to-artist-page [artist]="artist" />
-                  </div>
-                  @if (isCurrentUser()) {
-                    <button
-                      class="btn btn-square btn-ghost text-error"
-                      [disabled]="removingArtistShowcase() === entry.artist"
-                      (click)="removeArtistFromShowcase(entry.artist)"
-                      aria-label="Remove {{ artist.name }} from showcase"
-                      title="Remove from showcase"
-                    >
-                      @if (removingArtistShowcase() === entry.artist) {
-                        <span class="loading loading-spinner loading-xs"></span>
-                      } @else {
-                        <svg
-                          class="size-[1.2em]"
-                          xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
-                        </svg>
-                      }
-                    </button>
-                  }
-                </li>
+            </ul>
+          </div>
+          <label class="tab gap-2">
+            <input type="radio" name="showcase_tabs" />
+            <svg
+              class="size-4"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            Artists
+          </label>
+          <div class="tab-content border-base-300 bg-base-100 p-4">
+            <ul class="list rounded-box bg-base-100" aria-label="Showcased artists">
+              @for (entry of showcase.artistShowcase; track entry.artist; let i = $index) {
+                @if (artists.get(entry.artist) | async; as artist) {
+                  <li class="list-row items-center">
+                    <div class="text-4xl font-thin opacity-30 tabular-nums">{{ i + 1 | number: '2.0-0' }}</div>
+                    <div class="h-12 w-20" aria-hidden="true"></div>
+                    <div class="list-col-grow min-w-0">
+                      <app-redirect-to-artist-page [artist]="artist" />
+                    </div>
+                    @if (isCurrentUser()) {
+                      <button
+                        class="btn btn-square btn-ghost text-error"
+                        [disabled]="removingArtistShowcase() === entry.artist"
+                        (click)="removeArtistFromShowcase(entry.artist)"
+                        aria-label="Remove {{ artist.name }} from showcase"
+                        title="Remove from showcase"
+                      >
+                        @if (removingArtistShowcase() === entry.artist) {
+                          <span class="loading loading-spinner loading-xs"></span>
+                        } @else {
+                          <svg
+                            class="size-[1.2em]"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+                          </svg>
+                        }
+                      </button>
+                    }
+                  </li>
+                }
+              } @empty {
+                <li class="p-4 text-base-content/60">No showcased artists yet.</li>
               }
-            } @empty {
-              <li class="p-4 text-base-content/60">No showcased artists yet.</li>
-            }
-          </ul>
-        } @else {
-          <p class="text-base-content/60" role="status" aria-live="polite">Loading showcase...</p>
-        }
-      </div>
+            </ul>
+          </div>
+        </div>
+      </section>
+    } @else {
+      <p class="text-base-content/60" role="status" aria-live="polite">Loading showcase...</p>
+    }
+
+    <div class="tabs tabs-lift">
       <label class="tab gap-2">
-        <input type="radio" name="user_page_tabs" />
+        <input type="radio" name="user_page_tabs" checked="checked" />
         <svg
           class="size-4"
           xmlns="http://www.w3.org/2000/svg"

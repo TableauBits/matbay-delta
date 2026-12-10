@@ -20,6 +20,7 @@ import { RedirectToArtistPage } from '../../utils/redirect-to-artist-page/redire
   selector: 'app-user-page',
   imports: [AsyncPipe, CurrentUserForm, DatePipe, DecimalPipe, RedirectToArtistPage, RedirectToSongPage],
   templateUrl: './user-page.html',
+  styleUrl: './user-page.css',
 })
 export class UserPage implements OnDestroy {
   // Service injections
