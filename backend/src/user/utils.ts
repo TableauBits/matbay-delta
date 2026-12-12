@@ -60,11 +60,8 @@ async function getUserShowcase(uid: string): Promise<Result<UserShowcase, Error>
 }
 
 async function countUserSongShowcase(uid: string): Promise<Result<number, Error>> {
-    const operation = async () => 
-        await db
-            .select({ count: count() })
-            .from(userSongShowcase)
-            .where(eq(userSongShowcase.user, uid));
+    const operation = async () =>
+        await db.select({ count: count() }).from(userSongShowcase).where(eq(userSongShowcase.user, uid));
 
     return (await Result.safe(operation()))
         .andThen((counts) => Option(counts.at(0)).okOr(new Error(`failed to count songs in showcase of user '${uid}'`)))
@@ -72,15 +69,22 @@ async function countUserSongShowcase(uid: string): Promise<Result<number, Error>
 }
 
 async function countUserArtistShowcase(uid: string): Promise<Result<number, Error>> {
-    const operation = async () => 
-        await db
-            .select({ count: count() })
-            .from(userArtistShowcase)
-            .where(eq(userArtistShowcase.user, uid));
+    const operation = async () =>
+        await db.select({ count: count() }).from(userArtistShowcase).where(eq(userArtistShowcase.user, uid));
 
     return (await Result.safe(operation()))
-        .andThen((counts) => Option(counts.at(0)).okOr(new Error(`failed to count artists in showcase of user '${uid}'`)))
+        .andThen((counts) =>
+            Option(counts.at(0)).okOr(new Error(`failed to count artists in showcase of user '${uid}'`)),
+        )
         .map((c) => c.count);
 }
 
-export { createUser, getUidFromHandle, getUser, getUserFromAuth, getUserShowcase, countUserSongShowcase, countUserArtistShowcase };
+export {
+    countUserArtistShowcase,
+    countUserSongShowcase,
+    createUser,
+    getUidFromHandle,
+    getUser,
+    getUserFromAuth,
+    getUserShowcase,
+};

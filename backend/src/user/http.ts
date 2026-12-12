@@ -55,8 +55,9 @@ async function addArtistShowcase(req: Request, res: Response): Promise<void> {
     // Check if the user already has the maximum number of artists in their showcase
     const showcaseCount = unwrap(
         (await countUserArtistShowcase(uid)).mapErr(
-            (err) => new HttpError(HttpStatus.InternalError, `failed to count artists in showcase of user '${uid}' ${err}`),
-        )
+            (err) =>
+                new HttpError(HttpStatus.InternalError, `failed to count artists in showcase of user '${uid}' ${err}`),
+        ),
     );
     if (showcaseCount + body.artists.length > 10) {
         sendResult(
@@ -90,8 +91,9 @@ async function addSongShowcase(req: Request, res: Response): Promise<void> {
     // Check if the user already has the maximum number of songs in their showcase
     const showcaseCount = unwrap(
         (await countUserSongShowcase(uid)).mapErr(
-            (err) => new HttpError(HttpStatus.InternalError, `failed to count songs in showcase of user '${uid}' ${err}`),
-        )
+            (err) =>
+                new HttpError(HttpStatus.InternalError, `failed to count songs in showcase of user '${uid}' ${err}`),
+        ),
     );
     if (showcaseCount + body.songs.length > 10) {
         sendResult(
