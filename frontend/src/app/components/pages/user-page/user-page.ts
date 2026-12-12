@@ -1,7 +1,7 @@
 import { Component, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CurrentUserForm } from './current-user-form/current-user-form';
-import { AsyncPipe, DatePipe } from '@angular/common';
+import { AsyncPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Subscription } from 'rxjs';
 import { Title } from '@angular/platform-browser';
@@ -18,8 +18,9 @@ import { RedirectToArtistPage } from '../../utils/redirect-to-artist-page/redire
 
 @Component({
   selector: 'app-user-page',
-  imports: [AsyncPipe, CurrentUserForm, DatePipe, RedirectToArtistPage, RedirectToSongPage],
+  imports: [AsyncPipe, CurrentUserForm, DatePipe, DecimalPipe, RedirectToArtistPage, RedirectToSongPage],
   templateUrl: './user-page.html',
+  styleUrl: './user-page.css',
 })
 export class UserPage implements OnDestroy {
   // Service injections

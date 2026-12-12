@@ -1,0 +1,16 @@
+.showcase-tabs {
+  display: grid;
+  grid-template-columns: max-content max-content 1fr;
+}
+
+.showcase-tabs > .tab-content {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  height: auto;
+  visibility: hidden;
+}
+
+.showcase-tabs > .tab:has(input:checked) + .tab-content {
+  visibility: visible;
+}
