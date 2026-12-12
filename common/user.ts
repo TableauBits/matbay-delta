@@ -1,3 +1,6 @@
+const MAX_SONGS_IN_SHOWCASE = 10;
+const MAX_ARTISTS_IN_SHOWCASE = 10;
+
 // Types
 interface User {
   id: string,
@@ -47,7 +50,9 @@ interface UserAddSongShowcaseRequestBody {
   songs: number[],
 }
 
-export type { 
+export type {
+  MAX_SONGS_IN_SHOWCASE,
+  MAX_ARTISTS_IN_SHOWCASE,
   User, 
   UserAddArtistShowcaseRequestBody,
   UserAddSongShowcaseRequestBody,

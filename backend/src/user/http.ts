@@ -11,8 +11,8 @@ import { ensureAuthMiddleware } from "../auth/http";
 import { db } from "../db/http";
 import { userArtistShowcase, userSongShowcase, users } from "../db/schemas";
 import type { DB } from "../db-namespace";
-import { getBody, getParam, getReqUID, HttpError, HttpStatus, sendResult } from "../utils";
-import { getUidFromHandle, getUser, getUserShowcase } from "./utils";
+import { getBody, getParam, getReqUID, HttpError, HttpStatus, sendResult, unwrap } from "../utils";
+import { countUserArtistShowcase, countUserSongShowcase, getUidFromHandle, getUser, getUserShowcase } from "./utils";
 
 // GET ROUTES
 async function get(req: Request, res: Response): Promise<void> {
@@ -52,6 +52,25 @@ async function addArtistShowcase(req: Request, res: Response): Promise<void> {
     const uid = getReqUID(req);
     const body = getBody<UserAddArtistShowcaseRequestBody>(req);
 
+    // Check if the user already has the maximum number of artists in their showcase
+    const showcaseCount = unwrap(
+        (await countUserArtistShowcase(uid)).mapErr(
+            (err) => new HttpError(HttpStatus.InternalError, `failed to count artists in showcase of user '${uid}' ${err}`),
+        )
+    );
+    if (showcaseCount + body.artists.length > 10) {
+        sendResult(
+            Err(
+                new HttpError(
+                    HttpStatus.UnprocessableContent,
+                    `user '${uid}' already has ${showcaseCount} artists in their showcase, cannot add ${body.artists.length} more`,
+                ),
+            ),
+            res,
+        );
+        return;
+    }
+
     const showcase: DB.Insert.UserArtistShowcase[] = body.artists.map((a) => {
         return { artist: a, user: uid };
     });
@@ -67,6 +86,25 @@ async function addArtistShowcase(req: Request, res: Response): Promise<void> {
 async function addSongShowcase(req: Request, res: Response): Promise<void> {
     const uid = getReqUID(req);
     const body = getBody<UserAddSongShowcaseRequestBody>(req);
+
+    // Check if the user already has the maximum number of songs in their showcase
+    const showcaseCount = unwrap(
+        (await countUserSongShowcase(uid)).mapErr(
+            (err) => new HttpError(HttpStatus.InternalError, `failed to count songs in showcase of user '${uid}' ${err}`),
+        )
+    );
+    if (showcaseCount + body.songs.length > 10) {
+        sendResult(
+            Err(
+                new HttpError(
+                    HttpStatus.UnprocessableContent,
+                    `user '${uid}' already has ${showcaseCount} songs in their showcase, cannot add ${body.songs.length} more`,
+                ),
+            ),
+            res,
+        );
+        return;
+    }
 
     const showcase: DB.Insert.UserSongShowcase[] = body.songs.map((s) => {
         return { song: s, user: uid };
