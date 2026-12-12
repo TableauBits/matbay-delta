@@ -1,11 +1,13 @@
 import { and, eq } from "drizzle-orm";
 import { type Request, type Response, Router } from "express";
 import { Err, Ok, Option, Result } from "oxide.ts";
-import type {
-    UserAddArtistShowcaseRequestBody,
-    UserAddSongShowcaseRequestBody,
-    UserIdResponse,
-    UserUpdateRequestBody,
+import {
+    MAX_ARTISTS_IN_SHOWCASE,
+    MAX_SONGS_IN_SHOWCASE,
+    type UserAddArtistShowcaseRequestBody,
+    type UserAddSongShowcaseRequestBody,
+    type UserIdResponse,
+    type UserUpdateRequestBody,
 } from "../../../common/user";
 import { ensureAuthMiddleware } from "../auth/http";
 import { db } from "../db/http";
@@ -59,7 +61,7 @@ async function addArtistShowcase(req: Request, res: Response): Promise<void> {
                 new HttpError(HttpStatus.InternalError, `failed to count artists in showcase of user '${uid}' ${err}`),
         ),
     );
-    if (showcaseCount + body.artists.length > 10) {
+    if (showcaseCount + body.artists.length > MAX_ARTISTS_IN_SHOWCASE) {
         sendResult(
             Err(
                 new HttpError(
@@ -95,7 +97,7 @@ async function addSongShowcase(req: Request, res: Response): Promise<void> {
                 new HttpError(HttpStatus.InternalError, `failed to count songs in showcase of user '${uid}' ${err}`),
         ),
     );
-    if (showcaseCount + body.songs.length > 10) {
+    if (showcaseCount + body.songs.length > MAX_SONGS_IN_SHOWCASE) {
         sendResult(
             Err(
                 new HttpError(

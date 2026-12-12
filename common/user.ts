@@ -50,15 +50,15 @@ interface UserAddSongShowcaseRequestBody {
   songs: number[],
 }
 
-export type {
+export {
   MAX_SONGS_IN_SHOWCASE,
   MAX_ARTISTS_IN_SHOWCASE,
-  User, 
-  UserAddArtistShowcaseRequestBody,
-  UserAddSongShowcaseRequestBody,
-  UserArtistShowcase,
-  UserShowcase,
-  UserIdResponse,
-  UserSongShowcase,
-  UserUpdateRequestBody,
+  type User, 
+  type UserAddArtistShowcaseRequestBody,
+  type UserAddSongShowcaseRequestBody,
+  type UserArtistShowcase,
+  type UserShowcase,
+  type UserIdResponse,
+  type UserSongShowcase,
+  type UserUpdateRequestBody,
 };
