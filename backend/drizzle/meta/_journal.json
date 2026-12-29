@@ -169,6 +169,20 @@
       "when": 1796860737927,
       "tag": "0023_complete_metal_master",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1798586298920,
+      "tag": "0024_tiresome_major_mapleleaf",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1798586722982,
+      "tag": "0025_steep_darkstar",
+      "breakpoints": true
     }
   ]
 }

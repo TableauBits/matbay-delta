@@ -12,3 +12,4 @@ export * from "./user";
 export * from "./userArtistShowcase";
 export * from "./userConstitution";
 export * from "./userSongShowcase";
+export * from "./gradeVote"

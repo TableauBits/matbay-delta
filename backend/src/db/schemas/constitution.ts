@@ -17,6 +17,7 @@ const constitutions = sqliteTable("constitutions", {
         .notNull()
         .references(() => users.id),
     nSongs: integer().default(SONGS_PER_USER_DEFAULT).notNull(),
+    votingType: text({ enum: ["GRADE"] }).default("GRADE"),
 });
 
 const constitutionsRelations = relations(constitutions, ({ many }) => ({

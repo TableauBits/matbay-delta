@@ -7,6 +7,7 @@ import { songApiRouter } from "./song/http";
 import { statApiRouter } from "./stat/http";
 import { userApiRouter } from "./user/http";
 import { errorHandler } from "./utils";
+import { gradeApiRouter } from "./votes/grade/https";
 
 const apiRouter = Router();
 const devRouter = Router();
@@ -18,6 +19,7 @@ apiRouter.use("/db", dbApiRouter);
 apiRouter.use("/song", songApiRouter);
 apiRouter.use("/stat", statApiRouter);
 apiRouter.use("/user", userApiRouter);
+apiRouter.use("/grade", gradeApiRouter);
 
 devRouter.use("/auth", authDevRouter);
 devRouter.use("/db", dbDevRouter);
