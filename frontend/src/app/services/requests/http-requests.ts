@@ -38,4 +38,12 @@ export class HttpRequests {
       this.http.delete<Out>(`${this.url}/api/${endpoint}`, { headers: { 'delta-auth': token.__raw } }),
     );
   }
+
+  async authenticatedPutRequest<In, Out = unknown>(endpoint: string, body: In): Promise<Out> {
+    const token = await this.deltaAuth.getIdToken();
+
+    return await lastValueFrom(
+      this.http.put<Out>(`${this.url}/api/${endpoint}`, body, { headers: { 'delta-auth': token.__raw } }),
+    );
+  }
 }

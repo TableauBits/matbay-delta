@@ -59,6 +59,16 @@
             <button class="btn btn-ghost text-error" (click)="removeSong(songConstitution.song)">Remove song</button>
           }
         </article>
+        <div class="w-full max-w-xs">
+          <input type="range" min="1" max="5" value="2" class="range" step="1" (change)="grade($event, songConstitution.id)"/>
+          <div class="flex justify-between px-2.5 mt-2 text-xs">
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>4</span>
+            <span>5</span>
+          </div>
+        </div>
       }
     }
   }

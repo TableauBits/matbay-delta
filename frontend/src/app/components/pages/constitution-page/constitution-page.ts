@@ -24,6 +24,7 @@ import { Sources } from '../../../services/sources';
 import { Title } from '@angular/platform-browser';
 import { User } from '../../../../../../common/user';
 import { Users } from '../../../services/users';
+import type { GradeVoteBody } from '../../../../../../common/votes/grade';
 
 function sortByJoinDate(a: { joinDate: string }, b: { joinDate: string }): number {
   if (a.joinDate === b.joinDate) return 0;
@@ -148,5 +149,14 @@ export class ConstitutionPage implements OnDestroy {
         console.error(err);
         this.snackbar.showError('Échec de la suppression de la chanson');
       });
+  }
+
+  grade(event: Event, songConstitution: number): void {
+    const body: GradeVoteBody = {
+      grade: (event.target as HTMLInputElement).valueAsNumber,
+      songConstitution: songConstitution,
+    };
+
+    this.httpRequests.authenticatedPutRequest<GradeVoteBody>('grade/', body);
   }
 }

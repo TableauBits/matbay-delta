@@ -6,6 +6,13 @@ import { db } from "../../db/http";
 import { gradeVotes } from "../../db/schemas";
 import { Result } from "oxide.ts";
 
+// GET
+async function get(req: Request, res: Response): Promise<void> {
+
+}
+
+
+// PUT
 async function vote(req: Request, res: Response): Promise<void> {
     const uid = getReqUID(req);
     const body = getBody<GradeVoteBody>(req);
@@ -34,6 +41,7 @@ async function vote(req: Request, res: Response): Promise<void> {
 
 const gradeApiRouter = Router();
 
-gradeApiRouter.put("/", ensureAuthMiddleware, vote)
+// gradeApiRouter.get("/:constitution", ensureAuthMiddleware, get);
+gradeApiRouter.put("/", ensureAuthMiddleware, vote);
 
 export { gradeApiRouter };
